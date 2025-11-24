@@ -6,6 +6,7 @@ use Exception;
 use App\Models\Loan;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Carbon\Carbon;
 
 class LoanAPIController extends Controller
 {
@@ -56,5 +57,18 @@ class LoanAPIController extends Controller
         $loan->delete();
 
         return response()->noContent();
+    }
+
+    public function putExtend(Request $request, $loan_id)
+    {
+        $data = $request->validate([
+                    'additional_days'     => 'required|number',
+                ]);
+
+        $additionalDay = $request->get('additional_days');
+        $loan = Loan::findOrFail($loan_id);
+        $loan->due_at = Carbon::parse($loan->due_at)->addDay($additionalDay);
+
+        return $loan;
     }
 }

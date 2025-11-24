@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\API\LoanAPIController;
 use App\Support\AdvancedRoute;
 
 Route::group([
@@ -12,4 +13,5 @@ Route::group([
         'loans'   => \App\Http\Controllers\API\LoanAPIController::class,
         'users'   => \App\Http\Controllers\API\UserAPIController::class,
     ]);
+    Route::put('/api/v1/loans/extend/{loan_id}', [LoanAPIController::class, 'putExtend']);
 });
